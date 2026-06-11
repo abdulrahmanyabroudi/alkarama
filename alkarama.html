@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكرامة سات - صيانة شاشات وبيع رسيفرات وريموتات</title>
+    
+    <style>
+        /* إعدادات الألوان والخطوط الأساسية */
+        :root {
+            --dark-blue: #0b132b;    /* أزرق داكن جداً للخلفية */
+            --card-blue: #1c2541;    /* أزرق متوسط للكروت */
+            --neon-orange: #f97316;  /* برتقالي مضيء براند */
+            --light-orange: #ffedd5; /* برتقالي فاتح جداً للنصوص الثانوية */
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-blue);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل الاحترافي */
+        nav {
+            background-color: rgba(28, 37, 65, 0.95);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid var(--neon-orange);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--neon-orange);
+            text-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--neon-orange);
+            color: var(--dark-blue);
+        }
+
+        /* البانر الرئيسي الكبير (Hero Banner) */
+        .hero-banner {
+            background: linear-gradient(rgba(11, 19, 43, 0.7), rgba(11, 19, 43, 0.9)), 
+                        url('https://i.pinimg.com/1200x/a1/cf/bc/a1cfbc6450e5f3366c66fdd19d5be1f3.jpg') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            border-bottom: 4px solid var(--neon-orange);
+        }
+
+        .hero-banner h1 {
+            font-size: 3.5rem;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h1 span {
+            color: var(--neon-orange);
+        }
+
+        .hero-banner p {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        /* حاوية الأزرار في البانر */
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-call {
+            background-color: var(--neon-orange);
+            color: var(--dark-blue);
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-call:hover, .btn-whatsapp:hover {
+            transform: scale(1.05);
+        }
+
+        /* الحاوية العامة للمحتوى */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--neon-orange);
+            margin-bottom: 40px;
+        }
+
+        /* شبكة المنتجات والخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-blue);
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-orange);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: var(--text-white);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            height: 50px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: #4ade80;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: rgba(74, 222, 128, 0.1);
+            padding: 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .card .btn-order {
+            background-color: transparent;
+            color: var(--neon-orange);
+            border: 2px solid var(--neon-orange);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .card .btn-order:hover {
+            background-color: var(--neon-orange);
+            color: var(--dark-blue);
+        }
+
+        /* قسم المميزات الإضافي الاحترافي */
+        .features {
+            background-color: var(--card-blue);
+            padding: 50px 20px;
+            margin-top: 60px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+            border-right: 5px solid var(--neon-orange);
+        }
+
+        .feature-box h4 {
+            color: var(--neon-orange);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* قسم آراء الزبائن للتأكيد على الاحترافية */
+        .testimonials {
+            margin-top: 60px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: rgba(28, 37, 65, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--neon-orange);
+        }
+
+        .review-card p {
+            font-style: italic;
+            color: var(--text-white);
+        }
+
+        .review-card span {
+            display: block;
+            margin-top: 10px;
+            color: var(--neon-orange);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background-color: #060b19;
+            border-top: 2px solid var(--neon-orange);
+            color: var(--text-gray);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--neon-orange);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <nav>
+        <div class="logo">الكرامة سات</div>
+        <div class="nav-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#why-us">لماذا نحن؟</a>
+        </div>
+    </nav>
+
+    <!-- البانر الرئيسي الاحترافي (Hero Banner) -->
+    <section class="hero-banner" id="home">
+        <h1>مرحباً بكم في <span>الكرامة سات</span></h1>
+        <p>الوجهة الأولى في مصر لصيانة وتصليح الشاشات، بيع وتحديث أجهزة الرسيفر، وتوفير جميع أنواع الريموتات الأصلية.</p>
+        
+        <div class="cta-buttons">
+            <!-- هنا ضفنا خاصية الرقم والاتصال المباشر (استبدل 010000000002 برقمك الحقيقي) -->
+            <a href="tel:01112188206" class="btn-call">📞 اتصل بنا الآن: 01112188206</a>
+            <a href="https://wa.me/2011112188206?text=مرحبا%20الكرامة%20سات%20اريد%20الاستفسار" target="_blank" class="btn-whatsapp">💬 راسلنا واتساب</a>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي (الخدمات والمنتجات) -->
+    <div class="container" id="services">
+        <h2 class="section-title">خدماتنا ومنتجاتنا</h2>
+        
+        <div class="services-grid">
+            
+            <!-- كارت الرسيفرات -->
+            <div class="card">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.87_zes1M-8gu0Tt-koG7RwHaGx?w=578&h=529&rs=1&pid=ImgDetMain&o=7&rm=3" alt="رسيفر الكرامة سات" class="product-image">
+                <h3>بيع وتحديث الرسيفرات</h3>
+                <p>أحدث أجهزة الرسيفر HD و 4K مجهزة بأحدث ملفات القنوات والاشتراكات السريعة.</p>
+                <div class="price">تبدأ من 600 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">طلب المنتج</a>
+            </div>
+
+   <!-- كارت الرسيفرات -->
+            <div class="card">
+                <img src="https://api.cezma.cloud/storage/thumbnails/products/web/1734995105temp3145566935441685203.png" alt="رسيفر الكرامة سات" class="product-image">
+                <h3>بيع رسيفر iptv</h3>
+                <p>أحدث أجهزة الرسيفر HD و 4K مجهزة بأحدث ملفات القنوات والاشتراكات السريعة.</p>
+                <div class="price">تبدأ من 600 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">طلب المنتج</a>
+            </div>
+
+<!-- كارت الرسيفرات -->
+            <div class="card">
+                <img src="https://cdn.salla.sa/mzEwq/KjRmCuKxHX7B7Wf6dwU5Bdh6PyIcsFNx8eUHaufz.jpg" alt="رسيفر الكرامة سات" class="product-image">
+                <h3>اشتراك السنوي ل iptv</h3>
+                <div class="price">تبدأ من 350 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">طلب المنتج</a>
+            </div>
+
+            <!-- كارت الشاشات -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?w=500" alt="صيانة شاشات الكرامة سات" class="product-image">
+                <h3>صيانة وتصليح الشاشات</h3>
+                <p>تغيير ليدات الإضاءة وتصليح البورد والباور بأعلى دقة وقطع غيار أصلية بالكامل.</p>
+                <div class="price">الفحص مجاني - حسب العطل</div>
+                <a href="tel:01112188206" class="btn-order">احجز موعد صيانة</a>
+            </div>
+
+            <!-- كارت الريموتات -->
+            <div class="card">00"
+                <img src="https://m.media-amazon.com/images/I/51GAlMzzaRL.jpg_BO30,255,255,255_UF750,750_SR1910,1000,0,C_QL100_.jpg" alt="ريموتات الكرامة سات" class="product-image">
+                <h3>بيع جميع أنواع الريموتات</h3>
+                <p>ريموتات شاشات سمارت، رسيفرات، وتكييفات متوفرة دائماً (أصلية ومتعددة).</p>
+                <div class="price">تبدأ من 30 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">شراء الريموت</a>
+            </div>
+
+              <!-- كارت الريموتات -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsZX4ax_ONuhejRosHaRUjVGfBCRfnUivepA&s" alt="ريموتات الكرامة سات" class="product-image">
+                <h3>بيع ريموت البلوتوث</h3>
+                <div class="price">تبدأ من 120 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">شراء الريموت</a>
+            </div>
+
+                <!-- كارت الريموتات -->
+            <div class="card">
+                <img src="https://media.zid.store/thumbs/c2a0895c-f07c-41af-9683-08d8461d1368/c70cbf1c-e827-4448-9508-1f56b07b5eb7-thumbnail-1000x1000-70.jpg" alt="ريموتات الكرامة سات" class="product-image">
+                <h3>بيع ريموت التكييف</h3>
+                <div class="price">تبدأ من 225 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">شراء الريموت</a>
+            </div>
+
+       <!-- كارت الريموتات -->
+            <div class="card">
+                <img src="https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/98/5172431/3.jpg?2220" alt="ريموتات الكرامة سات" class="product-image">
+                <h3>بيع ريموت ضد الكسر</h3>
+                <div class="price">تبدأ من 60 ج.م</div>
+                <a href="tel:01112188206" class="btn-order">شراء الريموت</a>
+            </div>
+
+        </div>
+
+        <!-- إضافات احترافية: قسم ميزات المحل -->
+        <h2 class="section-title" id="why-us" style="margin-top: 80px;">ليه تختار "الكرامة سات"؟</h2>
+        <div class="features">
+            <div class="feature-box">
+                <h4>🛠️ قطع غيار أصلية</h4>
+                <p>نستخدم أفضل قطع الغيار الأصلية لضمان عمل الشاشة والرسيفر لأطول فترة ممكنة.</p>
+            </div>
+            <div class="feature-box">
+                <h4>⏱️ سرعة في التنفيذ</h4>
+                <p>صيانة الشاشات وتحديث الرسيفرات في أسرع وقت ممكن وبأعلى جودة.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🛡️ ضمان حقيقي</h4>
+                <p>نقدم شهادة ضمان معتمدة من المحل على عمليات الصيانة وقطع الغيار المستبدلة.</p>
+            </div>
+        </div>
+
+        <!-- إضافات احترافية: قسم آراء الزبائن -->
+        <div class="testimonials">
+            <h2 class="section-title">آراء عملائنا</h2>
+            <div class="testimonials-grid">
+                <div class="review-card">
+                    <p>"أفضل محل صيانة في المنطقة، غيرت ليدات لشاشة سامسونج ورجعت أحسن من الأول ومعاها ضمان."</p>
+                    <span>- أحمد مصطفى (عميل دائم)</span>
+                </div>
+                <div class="review-card">
+                    <p>"الريموتات عندهم جودتها ممتازة والأسعار فعلاً عادلة جداً بالجنيه المصري مقارنة بالسوق."</p>
+                    <span>- م. محمد رأفت</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- تذييل الصفحة الاحترافي -->
+    <footer>
+        <p>&copy; 2026 الكرامة سات - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">العنوان: الجيزة / 6 أكتوبر | للتواصل الفوري: <a href="tel:01112188206">01112188206</a></p>
+    </footer>
+
+</body>
+</html>
